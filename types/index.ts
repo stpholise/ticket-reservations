@@ -88,3 +88,8 @@ export interface SignupValues {
   confirmPassword: string;
   how: string;
 }
+
+export interface SigninValues { 
+  email: string;
+  password: string;
+}

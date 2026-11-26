@@ -53,7 +53,7 @@ const Header = () => {
               <RiSearch2Line className="text-black size-6" />
             </button>
             <Link
-              href={"/login"}
+              href={"/signin"}
               className="hover:text-primary transition-colors duration-300"
             >
               Login
@@ -118,7 +118,7 @@ const Header = () => {
               ))}
               <div className="flex items-center gap-6 text-black mt-auto py-8 px-4 w-full ">
                 <Link
-                  href={"/login"}
+                  href={"/signin"}
                   className="w-1/2 hover:text-primary transition-colors duration-300 py-2 text-center"
                 >
                   Login

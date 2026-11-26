@@ -1,4 +1,3 @@
-
 import { Field, ErrorMessage } from "formik";
 
 interface FormInputProps {
@@ -18,7 +17,7 @@ const FormInput = ({
 }: FormInputProps) => {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={name}>
+      <label htmlFor={name} className="text-gray-600 text-sm">
         {required && <span className="text-red-500">*</span>} {label}
       </label>
 

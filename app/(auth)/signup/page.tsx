@@ -168,7 +168,7 @@ const Page = () => {
         <Formik
           onSubmit={handleSubmit}
           initialValues={initialValues}
-          validationSchema={signupSchema}
+          validationSchema={validateCurrentStep}
           className=""
         >
           {({ values, setFieldValue, isValid, isSubmitting, dirty }) => {
@@ -336,6 +336,7 @@ const Page = () => {
                         <PryButton
                           type="submit"
                           text="Sign up"
+                          disabled={!isValid && !dirty && isSubmitting}
                           className={
                             (isValid && dirty && !isSubmitting)
                               ? "min-w-1/2 bg-primary lg:max-w-1/2  cursor-pointer"
@@ -358,12 +359,12 @@ const Page = () => {
                   )}
                   {currentStep === signupSteps.length && (
                     <div className="flex w-full gap-4 items-center justify-between">
-                      <button
+                      {/* <button
                         onClick={() => setCurrentStep(currentStep - 1)}
                         className="cursor-pointer bg-primary/20 text-primary px-4 py-3h h-12 min-w-1/2 rounded-md  hover:bg-primary-dark transition-colors duration-300"
                       >
                         Back
-                      </button>
+                      </button> */}
                       <PryButton
                         text="Finish"
                         onClick={() => {

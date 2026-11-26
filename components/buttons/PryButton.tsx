@@ -16,6 +16,7 @@ const PryButton = ({
 }) => {
   return (
     <button
+    type={type}
     disabled={disabled}
       onClick={onClick}
       className={twMerge(
