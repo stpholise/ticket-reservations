@@ -1,4 +1,4 @@
-import { QuickLink, Event, TicketType, SocialLink, FooterLink } from "@/types";
+import { QuickLink, Event, TicketType, SocialLink, FooterLink, SidebarNavItem } from "@/types";
 
 import {
   FaXTwitter,
@@ -8,7 +8,20 @@ import {
   FaRegCircleUser,
   FaBriefcase,
 } from "react-icons/fa6";
-import { PiUserCircleThin, PiBriefcaseThin } from "react-icons/pi";
+import {
+  PiUserCircleThin,
+  PiBriefcaseThin,
+  PiMegaphoneLight,
+} from "react-icons/pi";
+import {
+  LuCalendarDays,
+  LuTicketPercent,
+  LuMegaphone,
+  LuPackage,
+  LuMonitor,
+  LuUserRound,
+} from "react-icons/lu";
+import { RxCalendar } from "react-icons/rx";
 
 export const navigations: QuickLink[] = [
   { title: "Discover events", url: "/discover" },
@@ -361,5 +374,91 @@ export const accountTypes = [
     accountType: "Business",
     description: "Create and manage events for your business or organization",
     icon: PiBriefcaseThin,
+  },
+];
+
+
+
+export const sidebarNav : SidebarNavItem[] = [
+  {
+    id: "events",
+    icon: LuCalendarDays,
+    title: "Events",
+    url: "/dashboard/events",
+    badge: "",
+     children: [
+      {
+        id: "all-events",
+        title: "All Events",
+        url: "/dashboard/events/all",
+       
+      },
+      {
+        id: "published",
+        title: "Published",
+        url: "/dashboard/events/published",
+        
+      },
+      {
+        id: "create-event",
+        title: "Create Event",
+        url: "/dashboard/events/create",
+        
+      },
+      {
+        id: "ended",
+        title: "Ended ",
+        url: "/dashboard/events/ended",
+        
+      },
+    ],
+  },
+  {
+    id: "discounts",
+    icon: LuTicketPercent,
+    title: "Discounts",
+    url: "/dashboard/discounts",
+    badge: "",
+  },
+  {
+    id: "marketing",
+    icon: LuMegaphone,
+    title: "Marketing",
+    url: "/dashboard/marketing",
+    badge: "",
+  },
+  {
+    id: "add-ons",
+    icon: LuPackage,
+    title: "Add-ons",
+    url: "/dashboard/add-ons",
+    badge: "",
+     children: [
+      {
+        id: "add-ons",
+        title: "Add-ons",
+        url: "/dashboard/add-ons",
+       
+      },
+      {
+        id: "orders",
+        title: "Orders",
+        url: "/dashboard/orders",
+        
+      },]
+  },
+  {
+    id: "box-office",
+    icon: LuMonitor,
+    title: "Box office",
+    url: "/dashboard/box-office",
+    badge: "",
+  },
+  {
+    id: "account",
+    icon: LuUserRound,
+    title: "Account",
+    url: "/dashboard/account",
+    badge: "",
   },
 ];

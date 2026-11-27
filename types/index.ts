@@ -93,3 +93,12 @@ export interface SigninValues {
   email: string;
   password: string;
 }
+export interface SidebarNavItem {
+  id: string;
+  title: string;
+  url: string;
+  icon?: IconType;
+  description?: string;
+  badge?: string | number;
+  children?: SidebarNavItem[];
+}
