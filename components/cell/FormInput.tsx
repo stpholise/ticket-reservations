@@ -1,4 +1,6 @@
-import { Field, ErrorMessage } from "formik";
+import { Field, ErrorMessage, useField } from "formik";
+import Select, { MultiValue, StylesConfig } from "react-select";
+import { IconType } from "react-icons";
 
 interface FormInputProps {
   name: string;
@@ -8,6 +10,47 @@ interface FormInputProps {
   required?: boolean;
 }
 
+interface DateAndTimeSelectorProps {
+  dateName: string;
+  timeName: string;
+  periodName: string;
+  label: string;
+  placeholder?: string;
+  required?: boolean;
+  minDate?: string;
+}
+
+interface Option {
+  label: string;
+  value: string;
+}
+interface FormikSelectProps {
+  name: string;
+  label: string;
+  placeholder?: string;
+  option?: Option[];
+  required?: boolean;
+}
+
+const periodOptions: Option[] = [
+  { label: "AM", value: "am" },
+  { label: "PM", value: "pm" },
+];
+
+const periodStyles: StylesConfig<Option, false> = {
+  control: (base) => ({
+    ...base,
+    minHeight: "44px",
+    height: "44px",
+    borderRadius: "6px",
+    borderColor: "#d1d5db",
+    boxShadow: "none",
+    "&:hover": {
+      borderColor: "#9ca3af",
+    },
+  }),
+};
+
 const FormInput = ({
   name,
   label,
@@ -16,7 +59,7 @@ const FormInput = ({
   required = false,
 }: FormInputProps) => {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 ">
       <label htmlFor={name} className="text-gray-600 text-sm">
         {required && <span className="text-red-500">*</span>} {label}
       </label>
@@ -26,7 +69,7 @@ const FormInput = ({
         id={name}
         name={name}
         placeholder={placeholder}
-        className="outline-none border border-gray-300 rounded-md p-2"
+        className="outline-none border border-gray-300 rounded-md p-2 w-full"
       />
 
       <ErrorMessage
@@ -38,4 +81,182 @@ const FormInput = ({
   );
 };
 
+export const FormikSelect = ({
+  name,
+  label,
+  placeholder,
+  option,
+  required = false,
+}: FormikSelectProps) => {
+  return (
+    <div className="flex flex-col gap-2 ">
+      <label htmlFor={name} className="text-gray-600 text-sm">
+        {required && <span className="text-red-500">*</span>} {label}
+      </label>
+
+      <Field
+        as="select"
+        id={name}
+        name={name}
+        placeholder={placeholder}
+        className="outline-none border border-gray-300 h-11 rounded-md p-2  w-full"
+      >
+        <option value="">
+          {placeholder ? placeholder : "Select an option"}
+        </option>
+        {option?.map(({ value, label }) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
+      </Field>
+      <ErrorMessage
+        name={name}
+        component="p"
+        className="text-sm text-red-500"
+      />
+    </div>
+  );
+};
+
+export const FormikMultiSelect = ({
+  name,
+  label,
+  placeholder,
+  option = [],
+  required = false,
+}: FormikSelectProps) => {
+  const [field, meta, helpers] = useField<string[]>(name);
+
+  // Convert Formik's string[] into react-select's Option[]
+  const selectedValues = option.filter((item) =>
+    field.value?.includes(item.value),
+  );
+
+  const handleChange = (selectedOptions: MultiValue<Option>) => {
+    const values = selectedOptions.map((item) => item.value);
+    helpers.setValue(values);
+  };
+
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={name} className="text-gray-600 text-sm">
+        {required && <span className="text-red-500">*</span>} {label}
+      </label>
+
+      <Select<Option, true>
+        inputId={name}
+        instanceId={`${name}-select`}
+        isMulti
+        name={name}
+        options={option}
+        value={selectedValues}
+        placeholder={placeholder || "Select options"}
+        onChange={handleChange}
+        onBlur={() => helpers.setTouched(true)}
+        className="w-full"
+        classNamePrefix="react-select"
+      />
+
+      {meta.touched && meta.error && (
+        <p className="text-sm text-red-500">{meta.error}</p>
+      )}
+    </div>
+  );
+};
+
+export const DateAndTimeSelector = ({
+  dateName,
+  timeName,
+  periodName,
+  label,
+  placeholder,
+  required = false,
+  minDate,
+}: DateAndTimeSelectorProps) => {
+  const [periodField, periodMeta, periodHelpers] = useField<string>(periodName);
+
+  const selectedPeriod =
+    periodOptions.find((item) => item.value === periodField.value) ?? null;
+
+  return (
+    <div className="flex flex-col gap-2">
+      <label className="text-gray-600 text-sm">
+        {required && <span className="text-red-500">*</span>} {label}
+      </label>
+
+      <div className="grid grid-cols-1 md:grid-cols-[5fr_3fr_2fr] gap-4">
+        {/* Date */}
+        <div>
+          <Field
+            type="date"
+            id={dateName}
+            name={dateName}
+            min={minDate}
+            className="outline-none border h-11 border-gray-300 rounded-md p-2 w-full"
+          />
+        </div>
+
+        {/* Time */}
+        <div>
+          <Field
+            type="time"
+            id={timeName}
+            name={timeName}
+            className="outline-none border h-11 border-gray-300 rounded-md p-2 w-full"
+          />
+        </div>
+
+        {/* AM / PM */}
+        <div>
+          <Select<Option, false>
+            inputId={periodName}
+            instanceId={`${periodName}-select`}
+            options={periodOptions}
+            value={selectedPeriod}
+            placeholder={placeholder || "AM/PM"}
+            onChange={(selected) =>
+              periodHelpers.setValue(selected?.value ?? "")
+            }
+            onBlur={() => periodHelpers.setTouched(true)}
+            styles={periodStyles}
+            className="w-full"
+            classNamePrefix="react-select"
+          />
+
+          {periodMeta.touched && periodMeta.error && (
+            <p className="text-sm text-red-500">{periodMeta.error}</p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export default FormInput;
+
+export const SocialLinks = ({
+  Icon,
+  placeholder,
+  name,
+  type = "url",
+}: {
+  Icon: IconType;
+  placeholder: string;
+  name: string;
+  type?: string;
+}) => {
+  return (
+    <div className="w-full flex items-center border border-gray-300 rounded-md h-12 text-gray-700">
+      <div className="border-r border-gray-300 flex items-center justify-center h-full w-14">
+        <Icon className="text-gray-500" />
+      </div>
+      <Field
+        type={type}
+        name={name}
+        placeholder={placeholder}
+        className={"p-2 outline-none w-full"}
+      />
+    </div>
+  );
+};

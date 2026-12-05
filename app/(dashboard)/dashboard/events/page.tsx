@@ -2,7 +2,7 @@ import React from 'react'
 
 const page = () => {
   return (
-    <div>page</div>
+    <div className='tex-black text-4xl'>page</div>
   )
 }
 

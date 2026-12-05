@@ -4,8 +4,6 @@ export type QuickLink = {
   url: string;
 };
 
-
-
 export type EventCategory =
   | "Music"
   | "Technology"
@@ -64,7 +62,6 @@ export interface Event {
 
 export type EventsResponse = Event[];
 
-
 export interface FooterLink {
   label: string;
   href: string;
@@ -89,7 +86,7 @@ export interface SignupValues {
   how: string;
 }
 
-export interface SigninValues { 
+export interface SigninValues {
   email: string;
   password: string;
 }
@@ -101,4 +98,55 @@ export interface SidebarNavItem {
   description?: string;
   badge?: string | number;
   children?: SidebarNavItem[];
+  filter?: boolean;
+  action?: {
+    title: string;
+    url: string;
+  };
+}
+
+//   for event creation 
+
+
+export interface EventSocialLinks {
+  facebook: string;
+  xTwitter: string;
+  instagram: string;
+}
+
+export interface LineupSocialLink {
+  platform: string;
+  url: string;
+}
+
+export interface LineupMember {
+  name: string;
+  description: string;
+  role: string;
+  image: File | null;
+  socialLinks: LineupSocialLink[];
+}
+
+export interface EventFormValues {
+  eventName: string;
+  eventDescription: string;
+  eventCountry: string;
+  eventLocation: string;
+  eventFormat: string;
+  eventCategories: string[];
+  eventSchedule: string;
+  eventTimeZone: string;
+
+  startDate: string;
+  startTime: string;
+  startPeriod: string;
+
+  endDate: string;
+  endTime: string;
+  endPeriod: string;
+
+  lineupTitle: string;
+  lineup: LineupMember[];
+
+  socialDetails: EventSocialLinks;
 }

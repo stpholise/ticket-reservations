@@ -1,17 +1,21 @@
-import { QuickLink, Event, TicketType, SocialLink, FooterLink, SidebarNavItem } from "@/types";
+import {
+  QuickLink,
+  Event,
+  TicketType,
+  SocialLink,
+  FooterLink,
+  SidebarNavItem,
+} from "@/types";
 
 import {
   FaXTwitter,
   FaFacebookF,
   FaInstagram,
-  FaTiktok,
-  FaRegCircleUser,
-  FaBriefcase,
+  FaTiktok, 
 } from "react-icons/fa6";
 import {
   PiUserCircleThin,
-  PiBriefcaseThin,
-  PiMegaphoneLight,
+  PiBriefcaseThin, 
 } from "react-icons/pi";
 import {
   LuCalendarDays,
@@ -20,8 +24,7 @@ import {
   LuPackage,
   LuMonitor,
   LuUserRound,
-} from "react-icons/lu";
-import { RxCalendar } from "react-icons/rx";
+} from "react-icons/lu"; 
 
 export const navigations: QuickLink[] = [
   { title: "Discover events", url: "/discover" },
@@ -61,6 +64,53 @@ const createTicketType = (
   createdAt,
   updatedAt,
 });
+
+export const eventFormat = [
+  {
+    label: "Party",
+    value: "party",
+  },
+  {
+    label: "Performance",
+    value: "performance",
+  },
+  {
+    label: "Conference",
+    value: "conference",
+  },
+  {
+    label: "Festival",
+    value: "festival",
+  },
+  {
+    label: "Concert",
+    value: "concert",
+  },
+  {
+    label: "Exhibition",
+    value: "exhibition",
+  },
+  {
+    label: "Workshop",
+    value: "workshop",
+  },
+  {
+    label: "Seminar",
+    value: "seminar",
+  },
+  {
+    label: "Networking Event",
+    value: "networking_event",
+  },
+  {
+    label: "Sports Event",
+    value: "sports_event",
+  },
+  {
+    label: "Market",
+    value: "market",
+  },
+];
 
 export const events: Event[] = [
   {
@@ -313,7 +363,8 @@ export const eventCategories = [
 ] as const;
 export type EventCategory = (typeof eventCategories)[number]["value"];
 
-export type FilterType = "category" | "price" | "date";
+export type FilterType = "category" | "price" | "date" | "year";
+export type dashboardFilterType = "year";
 
 type FilterOption = {
   label: string;
@@ -358,7 +409,30 @@ export const filterOptions: Record<FilterType, FilterConfig> = {
       { label: "This Month", value: "this-month" },
     ],
   },
+  year: {
+    title: "Year",
+    valuesArray: [
+      { label: "All Years", value: "all" },
+      { label: "2020", value: "2020" },
+      { label: "2021", value: "2021" },
+      { label: "2022", value: "2022" },
+      { label: "2023", value: "2023" },
+      { label: "2024", value: "2024" },
+      { label: "2025", value: "2025" },
+      { label: "2026", value: "2026" },
+    ],
+  },
 };
+
+export const Years = [
+  { label: "2020", value: "2020" },
+  { label: "2021", value: "2021" },
+  { label: "2022", value: "2022" },
+  { label: "2023", value: "2023" },
+  { label: "2024", value: "2024" },
+  { label: "2025", value: "2025" },
+  { label: "2026", value: "2026" },
+];
 
 export const accountTypes = [
   {
@@ -377,41 +451,40 @@ export const accountTypes = [
   },
 ];
 
-
-
-export const sidebarNav : SidebarNavItem[] = [
+export const sidebarNav: SidebarNavItem[] = [
   {
     id: "events",
     icon: LuCalendarDays,
     title: "Events",
     url: "/dashboard/events",
     badge: "",
-     children: [
+    action: {
+      title: "Create Event",
+      url: "/dashboard/events/create",
+    },
+    children: [
       {
         id: "all-events",
         title: "All Events",
         url: "/dashboard/events/all",
-       
       },
       {
         id: "published",
         title: "Published",
         url: "/dashboard/events/published",
-        
       },
       {
-        id: "create-event",
-        title: "Create Event",
-        url: "/dashboard/events/create",
-        
+        id: "event-drafts",
+        title: "Drafts",
+        url: "/dashboard/events/drafts",
       },
       {
-        id: "ended",
+        id: "ended-events",
         title: "Ended ",
         url: "/dashboard/events/ended",
-        
       },
     ],
+    filter: true,
   },
   {
     id: "discounts",
@@ -433,19 +506,18 @@ export const sidebarNav : SidebarNavItem[] = [
     title: "Add-ons",
     url: "/dashboard/add-ons",
     badge: "",
-     children: [
+    children: [
       {
         id: "add-ons",
         title: "Add-ons",
         url: "/dashboard/add-ons",
-       
       },
       {
         id: "orders",
         title: "Orders",
         url: "/dashboard/orders",
-        
-      },]
+      },
+    ],
   },
   {
     id: "box-office",
@@ -453,6 +525,27 @@ export const sidebarNav : SidebarNavItem[] = [
     title: "Box office",
     url: "/dashboard/box-office",
     badge: "",
+    action: {
+      title: "Create box office",
+      url: "/dashboard/box-office/create",
+    },
+    children: [
+      {
+        id: "all-box-office",
+        title: "All box office",
+        url: "/dashboard/box-office/all",
+      },
+      {
+        id: "published-box-office",
+        title: "Published",
+        url: "/dashboard/box-office/published",
+      },
+      {
+        id: "Drafts-box-office",
+        title: "Drafts",
+        url: "/dashboard/box-office/drafts",
+      },
+    ],
   },
   {
     id: "account",
