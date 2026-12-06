@@ -7,7 +7,7 @@ const PryButton = ({
   text,
   onClick,
   className,
-  disabled,
+  disabled = false,
   type = "button",
 }: {
   Icon?: IconType;
@@ -16,12 +16,11 @@ const PryButton = ({
   className?: string;
   disabled?: boolean;
   type?: "button" | "submit" | "reset";
-}) => { 
-
+}) => {
   return (
     <button
-    type={type}
-    disabled={disabled}
+      type={type}
+      disabled={disabled}
       onClick={onClick}
       className={twMerge(
         clsx(
@@ -30,9 +29,7 @@ const PryButton = ({
         ),
       )}
     >
-      { Icon && <Icon className="size-4" />}
-    {" "}
-      {text}
+      {Icon && <Icon className="size-4" />} {text}
     </button>
   );
 };

@@ -1,5 +1,5 @@
 import { FaPlus } from "react-icons/fa6";
-import PryButton from "../buttons/PryButton"; 
+import PryButton from "../buttons/PryButton";
 import { IconType } from "react-icons";
 
 const NoValueFound = ({
@@ -12,10 +12,9 @@ const NoValueFound = ({
   Icon: IconType;
   text?: string;
   heading?: string;
-  btnFn?: () => void;
-  btnText: string;
+  btnFn?: (val?: boolean | string) => void;
+  btnText?: string;
 }) => {
-  
   return (
     <div className="w-full rounded-3xl bg-gray-100 flex flex-col  items-center justify-center gap-4 py-16 px-12 min-h-100">
       <Icon className="text-primary size-22" />
@@ -27,12 +26,15 @@ const NoValueFound = ({
           ? text
           : "  You're a few steps away from your first ticket sale. Let's make this happen."}
       </p>
-      <PryButton
-        onClick={() => btnFn}
-        Icon={FaPlus}
-        text={btnText}
-        className="w-fit font-medium px-15 mt-4"
-      />
+      {btnText && (
+        <PryButton
+          onClick={btnFn}
+          Icon={FaPlus}
+          text={btnText}
+          type="button"
+          className="w-fit font-medium px-15 mt-4"
+        />
+      )}
     </div>
   );
 };

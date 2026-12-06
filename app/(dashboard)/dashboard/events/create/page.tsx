@@ -9,8 +9,7 @@ import { useRouter } from "next/navigation";
 
 const Page = () => {
   const router = useRouter();
-  // const [article, setArticle] = useState({ title: "", content: "" });
-
+ 
   const [currentStep, setCurrentStep] = useState(0);
 
   const formSteps = [

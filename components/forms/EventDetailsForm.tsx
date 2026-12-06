@@ -59,7 +59,7 @@ const EventDetailsForm = ({setCurrentStep} : {setCurrentStep: (val:number) => vo
         initialValues={initialEventValues}
         onSubmit={(values) => {
           console.log(values);
-          setCurrentStep(2)
+          setCurrentStep(1)
         }}
       >
         {({ isValidating,  resetForm, dirty, isValid }) => (

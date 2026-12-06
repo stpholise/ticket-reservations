@@ -1,6 +1,10 @@
-import { Field, ErrorMessage, useField } from "formik";
+import { Field, ErrorMessage, useField, useFormikContext } from "formik";
 import Select, { MultiValue, StylesConfig } from "react-select";
 import { IconType } from "react-icons";
+import clsx from "clsx";
+import type { ComponentType, SVGProps } from "react";
+
+type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
 interface FormInputProps {
   name: string;
@@ -180,25 +184,29 @@ export const DateAndTimeSelector = ({
     periodOptions.find((item) => item.value === periodField.value) ?? null;
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 @container w-full ">
       <label className="text-gray-600 text-sm">
         {required && <span className="text-red-500">*</span>} {label}
       </label>
 
-      <div className="grid grid-cols-1 md:grid-cols-[5fr_3fr_2fr] gap-4">
+      <div
+        className="grid grid-cols-1 @sm:grid-cols-[8fr_3fr_2fr]
+     @sm:[grid-template-areas:'date_date_date'_'time_period_period'] gap-4"
+      >
         {/* Date */}
-        <div>
+        <div className="@sm:[grid-area:date] ">
           <Field
             type="date"
             id={dateName}
             name={dateName}
             min={minDate}
+            placeholder={placeholder}
             className="outline-none border h-11 border-gray-300 rounded-md p-2 w-full"
           />
         </div>
 
         {/* Time */}
-        <div>
+        <div className="@sm:[grid-area:time] ">
           <Field
             type="time"
             id={timeName}
@@ -208,13 +216,13 @@ export const DateAndTimeSelector = ({
         </div>
 
         {/* AM / PM */}
-        <div>
+        <div className="@sm:[grid-area:period] ">
           <Select<Option, false>
             inputId={periodName}
             instanceId={`${periodName}-select`}
             options={periodOptions}
             value={selectedPeriod}
-            placeholder={placeholder || "AM/PM"}
+            placeholder={"AM/PM"}
             onChange={(selected) =>
               periodHelpers.setValue(selected?.value ?? "")
             }
@@ -257,6 +265,57 @@ export const SocialLinks = ({
         placeholder={placeholder}
         className={"p-2 outline-none w-full"}
       />
+    </div>
+  );
+};
+
+export const RadioList = ({
+  Icon,
+  name,
+  option,
+  value,
+}: {
+  Icon?: IconComponent;
+  name: string;
+  option: { value: string; label: string }[];
+  value: string;
+}) => {
+  const [field] = useField<string>(name);
+  const currentValue = field.value ?? value ?? "";
+  return (
+    <div className="flex flex-col gap-4">
+      {option.map((val) => {
+        const isSelected = value === val.value;
+        const inputId = `${name}-${val.value}`;
+        return (
+          <label
+            key={val.value}
+            htmlFor={inputId}
+            className="flex gap-4 items-center cursor-pointer"
+          >
+            {/* custom radio circle */}
+            <div
+              className={clsx(
+                "rounded-full size-6 flex items-center justify-center transition",
+                isSelected ? "bg-primary" : "bg-white border border-gray-200",
+              )}
+            >
+              {Icon && isSelected && <Icon className="size-4 text-white" />}
+            </div>
+
+            {/* native input, visually hidden but still functional/accessible */}
+            <Field
+              id={inputId}
+              type="radio"
+              name={name}
+              value={val.value}
+              className="sr-only"
+            />
+
+            <span>{val.label}</span>
+          </label>
+        );
+      })}
     </div>
   );
 };

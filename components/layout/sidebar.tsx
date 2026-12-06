@@ -10,7 +10,7 @@ import { TbLogout2 } from "react-icons/tb";
 const Sidebar = () => {
   const pathname = usePathname();
 
-  console.log(pathname);
+   
   return (
     <div className=" flex flex-row sticky top-1  h-fit  ">
       <div className="border-r border-r-gray-100 py-12 max-w-2xs min-w-46 w-full pl-8 flex flex-col gap-6 sticky top-0 bottom-0 left-0">

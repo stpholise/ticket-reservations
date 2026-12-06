@@ -10,10 +10,11 @@ const Page = () => {
     <div>
       <NoValueFound
         Icon={FaCalendarPlus}
-        btnFn={() => router.push("/dashboard/events/creat")}
+        btnFn={() => {
+          router.push("/dashboard/events/create");
+        }}
         btnText="Create event"
       />
-      {/* <NoEventFound /> */}
     </div>
   );
 };

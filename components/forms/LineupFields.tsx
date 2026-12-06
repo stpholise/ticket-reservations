@@ -6,7 +6,7 @@ import PryButton from "../buttons/PryButton";
 import { EventFormValues } from "@/types";
 import { HiMiniSquaresPlus } from "react-icons/hi2";
 import { FaTrash, FaLink, FaImage } from "react-icons/fa6";
-// import { FaImage } from "react-icons/fa";
+
 
 import { useState, useRef, useEffect } from "react";
 import { AiOutlineLink } from "react-icons/ai";
@@ -66,28 +66,7 @@ const LineupFields = () => {
     setFieldValue(`lineup.${index}.image`, file);
   };
 
-  //  useEffect(() => {
-  //     const nextUrls: Record<number, string> = {};
-  //     const createdUrls: string[] = [];
-
-  //     values.lineup.forEach((member, idx) => {
-  //       const img = member.image as unknown;
-  //       if (img instanceof File) {
-  //         const url = URL.createObjectURL(img);
-  //         nextUrls[idx] = url;
-  //         createdUrls.push(url);
-  //       } else if (typeof img === "string" && img.trim() !== "") {
-  //         nextUrls[idx] = img;
-  //       }
-  //     });
-
-  //     setPreviewUrls(nextUrls);
-
-  //     return () => {
-  //       createdUrls.forEach((url) => URL.revokeObjectURL(url));
-  //     };
-  //   }, [values.lineup]);
-
+ 
   return (
     <FieldArray name="lineup">
       {({ push, remove }) => (
