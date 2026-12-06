@@ -1,0 +1,105 @@
+"use client";
+
+import { FaChevronLeft } from "react-icons/fa";
+import { useState } from "react";
+import EventDetailsForm from "@/components/forms/EventDetailsForm";
+import clsx from "clsx";
+import { FaCheck } from "react-icons/fa";
+import { useRouter } from "next/navigation";
+
+const Page = () => {
+  const router = useRouter();
+ 
+  const [currentStep, setCurrentStep] = useState(0);
+
+  const formSteps = [
+    {
+      title: "Details",
+      content: <EventDetailsForm setCurrentStep={setCurrentStep}/>,
+    },
+    {
+      title: "Appearance",
+      content: <div>Appearance Form</div>,
+    },
+    {
+      title: "Tickets",
+      content: <div>Tickets Form</div>,
+    },
+  ];
+
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => router.push("/dashboard/events/all")}
+        className={clsx(
+          "text-black cursor-pointer h-11 flex gap-1 items-center  my-8   text-base font-medium py-2  rounded-md transition-colors duration-200",
+        )}
+      >
+        <FaChevronLeft className=" size-3 mr-2" />
+        Back
+      </button>
+
+      <div className=" ">
+        <div className="flex gap-2 mb-6">
+          {formSteps.map((step, index) => {
+            const isActive = currentStep === index;
+            return (
+              <div
+                key={step.title}
+                className={clsx(
+                  "flex flex-row  items-center  gap-3",
+                  formSteps.length === index + 1 ? "w-fit" : "flex-1",
+                )}
+              >
+                <div
+                  className={clsx(
+                    " size-3 rounded-full flex items-center justify-center",
+                    isActive ? "bg-primary" : "bg-white border border-gray-200",
+                  )}
+                >
+                  <FaCheck
+                    className={clsx(
+                      " size-1.5 text-white",
+                      !isActive && "hidden",
+                    )}
+                  />
+                </div>
+                <h2
+                  className={clsx(
+                    "text-base font-black whitespace-nowrap",
+                    isActive ? "text-primary" : "text-gray-500",
+                  )}
+                >
+                  {step.title}
+                </h2>
+                <div
+                  className={clsx(
+                    "border-b border-gray-300",
+                    formSteps.length === index + 1 ? "hidden w-0" : "flex-1",
+                  )}
+                />
+              </div>
+            );
+          })}
+        </div>
+        <div className="flex ">
+          {formSteps.map((step, index) => (
+            <div
+              key={index}
+              className={clsx("mb-8 w-full ", {
+                hidden: index !== currentStep,
+              })}
+            >
+              <div className={clsx("", { hidden: index !== currentStep })}>
+                {step.content}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Page;
