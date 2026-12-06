@@ -1,6 +1,8 @@
-import { Field, ErrorMessage, useField, useFormikContext } from "formik";
+import { Field, ErrorMessage, useField } from "formik";
 import Select, { MultiValue, StylesConfig } from "react-select";
 import { IconType } from "react-icons";
+import { RiSearch2Line } from "react-icons/ri";
+
 import clsx from "clsx";
 import type { ComponentType, SVGProps } from "react";
 
@@ -280,8 +282,6 @@ export const RadioList = ({
   option: { value: string; label: string }[];
   value: string;
 }) => {
-  const [field] = useField<string>(name);
-  const currentValue = field.value ?? value ?? "";
   return (
     <div className="flex flex-col gap-4">
       {option.map((val) => {
@@ -316,6 +316,15 @@ export const RadioList = ({
           </label>
         );
       })}
+    </div>
+  );
+};
+
+export const SearchInput = ({ name }: { name: string }) => {
+  return (
+    <div className="border border-gray-200 rounded-md">
+      <RiSearch2Line />
+      <Field component={<div></div>} name={name} />
     </div>
   );
 };

@@ -11,12 +11,9 @@ import {
   FaXTwitter,
   FaFacebookF,
   FaInstagram,
-  FaTiktok, 
+  FaTiktok,
 } from "react-icons/fa6";
-import {
-  PiUserCircleThin,
-  PiBriefcaseThin, 
-} from "react-icons/pi";
+import { PiUserCircleThin, PiBriefcaseThin } from "react-icons/pi";
 import {
   LuCalendarDays,
   LuTicketPercent,
@@ -24,7 +21,7 @@ import {
   LuPackage,
   LuMonitor,
   LuUserRound,
-} from "react-icons/lu"; 
+} from "react-icons/lu";
 
 export const navigations: QuickLink[] = [
   { title: "Discover events", url: "/discover" },
@@ -515,7 +512,7 @@ export const sidebarNav: SidebarNavItem[] = [
       {
         id: "orders",
         title: "Orders",
-        url: "/dashboard/orders",
+        url: "/dashboard/add-ons/orders",
       },
     ],
   },
@@ -553,5 +550,49 @@ export const sidebarNav: SidebarNavItem[] = [
     title: "Account",
     url: "/dashboard/account",
     badge: "",
+    children: [
+      {
+        id: "account-profile",
+        title: "Profile",
+        url: "/dashboard/account/profile",
+        children: [
+          {
+            id: "organiser-profile",
+            title: "Organiser profile",
+            url: "/dashboard/account/profile",
+          },
+          {
+            id: "personal-profile",
+            title: "Personal details",
+            url: "/dashboard/account/profile",
+          },
+          {
+            id: "set-password",
+            title: "Set password",
+            url: "/dashboard/account/set-password",
+          },
+          {
+            id: "interests",
+            title: "Your interests",
+            url: "/dashboard/account/interests",
+          },
+        ],
+      },
+      {
+        id: "account-payoutse",
+        title: "Payouts",
+        url: "/dashboard/account/payout",
+      },
+      {
+        id: "account-settings",
+        title: "Settings",
+        url: "/dashboard/account/settings",
+      },
+      {
+        id: "staff-management",
+        title: "Staff management",
+        url: "/dashboard/account/staff-management",
+      },
+    ],
   },
 ];

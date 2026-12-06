@@ -3,6 +3,7 @@ import { FaCalendarPlus } from "react-icons/fa6";
 import NoValueFound from "@/components/cell/NoValueFound";
 import { useRouter } from "next/navigation";
 
+
 const Page = () => {
   const router = useRouter();
   // const fetchEvents = async () => {};
