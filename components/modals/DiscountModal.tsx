@@ -50,15 +50,9 @@ const initialValues: DiscountValuesType = {
 const DiscountModal = ({
   isModalOpen,
   setIsModalOpen,
-  values,
-  setValues,
+
   title,
-  fields,
 }: DiscountModalProps) => {
-  const [fieldValues, setFieldValues] = useState([]);
-  const [discountType, setDiscountType] = useState<"percentage" | "fixed">(
-    "percentage",
-  );
   const [isMoreSettings, setIsMoreSettings] = useState<boolean>(false);
 
   const handleSubmit = (values: DiscountValuesType) => {
@@ -89,7 +83,7 @@ const DiscountModal = ({
           </button>
         </div>
         <Formik initialValues={initialValues} onSubmit={handleSubmit}>
-          {(values) => {
+          {({ values, setFieldValue }) => {
             return (
               <Form className="flex flex-1 min-h-0 flex-col text-gray-500">
                 <div className="   h-full overflow-y-auto scrollbar-thin flex flex-col gap-4 p-6">
@@ -105,7 +99,37 @@ const DiscountModal = ({
                     Discount code type
                   </h3>
 
-                  {discountType === "percentage" ? (
+                  <div className="flex gap-3">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFieldValue("discountType", "percentage")
+                      }
+                      className={clsx(
+                        "rounded-lg border px-4 py-2",
+                        values.discountType === "percentage"
+                          ? "border-primary bg-primary/10"
+                          : "border-gray-300",
+                      )}
+                    >
+                      Percentage (%)
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setFieldValue("discountType", "fixed")}
+                      className={clsx(
+                        "rounded-lg border px-4 py-2",
+                        values.discountType === "fixed"
+                          ? "border-primary bg-primary/10"
+                          : "border-gray-300",
+                      )}
+                    >
+                      Fixed amount
+                    </button>
+                  </div>
+
+                  {values.discountType === "percentage" ? (
                     <FormInput
                       type="text"
                       name="eventName"
@@ -126,19 +150,21 @@ const DiscountModal = ({
                   <DateAndTimeSelector
                     dateName="discountStartDate"
                     timeName="discountStartTime"
-                    periodName="star"
-                    label="Sart Date "
+                    periodName="discountStartPeriod"
+                    label="Start Date"
                     placeholder="Start Date"
                     required
                   />
+
                   <DateAndTimeSelector
-                    dateName="discountEndtDate"
+                    dateName="discountEndDate"
                     timeName="discountEndTime"
-                    periodName="star"
-                    label="End Date "
+                    periodName="discountEndPeriod"
+                    label="End Date"
                     placeholder="End Date"
                     required
                   />
+
                   <button
                     onClick={() => setIsMoreSettings((i) => !i)}
                     type="button"
@@ -165,6 +191,7 @@ const DiscountModal = ({
                       <RadioList
                         Icon={GoDotFill}
                         name="discountUsageLimit"
+                        value={values.discountUsageLimit}
                         option={[
                           { value: "unlimited", label: "Unlimited" },
                           {
@@ -176,7 +203,6 @@ const DiscountModal = ({
                             label: "One use only",
                           },
                         ]}
-                        value={values.values.discountUsageLimit}
                       />
                     </div>
                   )}

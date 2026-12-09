@@ -5,8 +5,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import { RiEqualizer2Line } from "react-icons/ri";
 import { useState } from "react";
-import SecModal from "../modals/SecModal";
-import Logo from "../cell/Logo";
+import SecModal from "../modals/SecModal"; 
 
 const eventTypes = [
   { label: "Virtual", value: "virtual" },
