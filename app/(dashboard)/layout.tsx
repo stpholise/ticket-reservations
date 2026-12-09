@@ -1,5 +1,6 @@
  
-import Sidebar from "../../components/layout/Sidebar";
+
+import Sidebar from '../../components/layout/Sidebar'
 const DashboardLayout = ({ children }: LayoutProps<"/">) => {
   return (
     <div className="md:grid md:grid-cols-[1fr_5fr] flex flex-col gap-6 lg:pr-12">
