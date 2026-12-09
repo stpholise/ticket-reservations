@@ -18,6 +18,7 @@ const Filters = () => {
     category: "all",
     price: "all",
     date: "all",
+    year: "all",
   });
 
   const handleSetValue = (value: string) => {

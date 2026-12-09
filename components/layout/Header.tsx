@@ -7,6 +7,7 @@ import { RiSearch2Line } from "react-icons/ri";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { useState } from "react";
 import clsx from "clsx";
+import Logo from "@/components/cell/Logo";
 
 const Header = () => {
   const pathname = usePathname();
@@ -24,15 +25,7 @@ const Header = () => {
   return (
     <div className="sticky top-0 z-50 backdrop-blur-md py-2">
       <div className="mx-auto flex max-w-8xl items-center justify-between px-2 sm:px-8 lg:px-18 py-3 md:gap-14">
-        <Link
-          href={"/"}
-          aria-label="TicketDays Home"
-          className="font-helvetica text-primary"
-        >
-          <p className=" py-2 px-4 md:px-0 text-xl md:text-2xl font-medium">
-            TicketDays
-          </p>
-        </Link>
+        <Logo />
 
         <div className="hidden items-center gap-22 lg:flex">
           <nav className="flex items-center gap-8 font-helvetica">
@@ -60,13 +53,13 @@ const Header = () => {
               <RiSearch2Line className="text-black size-6" />
             </button>
             <Link
-              href={"/"}
+              href={"/signin"}
               className="hover:text-primary transition-colors duration-300"
             >
               Login
             </Link>
             <Link
-              href={"/"}
+              href={"/signup"}
               className="whitespace-nowrap py-2 px-5 rounded-md bg-primary text-white font-medium"
             >
               Sign Up
@@ -125,13 +118,13 @@ const Header = () => {
               ))}
               <div className="flex items-center gap-6 text-black mt-auto py-8 px-4 w-full ">
                 <Link
-                  href={"/"}
+                  href={"/signin"}
                   className="w-1/2 hover:text-primary transition-colors duration-300 py-2 text-center"
                 >
                   Login
                 </Link>
                 <Link
-                  href={"/"}
+                  href={"/sinup"}
                   className=" whitespace-nowrap  py-2 px-5 w-1/2 rounded-md bg-primary text-white font-medium"
                 >
                   Sign Up

@@ -1,4 +1,11 @@
-import { QuickLink, Event, TicketType, SocialLink, FooterLink } from "@/types";
+import {
+  QuickLink,
+  Event,
+  TicketType,
+  SocialLink,
+  FooterLink,
+  SidebarNavItem,
+} from "@/types";
 
 import {
   FaXTwitter,
@@ -6,6 +13,16 @@ import {
   FaInstagram,
   FaTiktok,
 } from "react-icons/fa6";
+import { PiUserCircleThin, PiBriefcaseThin } from "react-icons/pi";
+import {
+  LuCalendarDays,
+  LuTicketPercent,
+  LuMegaphone,
+  LuPackage,
+  LuMonitor,
+  LuUserRound,
+} from "react-icons/lu";
+import { BiChevronDown } from "react-icons/bi";
 
 export const navigations: QuickLink[] = [
   { title: "Discover events", url: "/discover" },
@@ -23,8 +40,7 @@ export const navigations: QuickLink[] = [
   },
 ];
 
-
- 
+export const dashboardNav: QuickLink[] = [];
 
 const createdAt = "2026-10-01T09:00:00.000Z";
 const updatedAt = "2026-11-01T09:00:00.000Z";
@@ -46,6 +62,53 @@ const createTicketType = (
   createdAt,
   updatedAt,
 });
+
+export const eventFormat = [
+  {
+    label: "Party",
+    value: "party",
+  },
+  {
+    label: "Performance",
+    value: "performance",
+  },
+  {
+    label: "Conference",
+    value: "conference",
+  },
+  {
+    label: "Festival",
+    value: "festival",
+  },
+  {
+    label: "Concert",
+    value: "concert",
+  },
+  {
+    label: "Exhibition",
+    value: "exhibition",
+  },
+  {
+    label: "Workshop",
+    value: "workshop",
+  },
+  {
+    label: "Seminar",
+    value: "seminar",
+  },
+  {
+    label: "Networking Event",
+    value: "networking_event",
+  },
+  {
+    label: "Sports Event",
+    value: "sports_event",
+  },
+  {
+    label: "Market",
+    value: "market",
+  },
+];
 
 export const events: Event[] = [
   {
@@ -214,7 +277,6 @@ export const events: Event[] = [
   },
 ];
 
-
 export const companyLinks: FooterLink[] = [
   {
     label: "Homepage",
@@ -257,40 +319,36 @@ export const socialLinks: SocialLink[] = [
   },
 ];
 
-
 export const Locations = [
-   {
+  {
     label: "Nigeria",
-    value: "nigeria"
-   },
-   {
+    value: "nigeria",
+  },
+  {
     label: "China",
-    value: "china"
-   },
-   {
+    value: "china",
+  },
+  {
     label: "Uk",
-    value: "uk"
-   },
-   {
+    value: "uk",
+  },
+  {
     label: "Rwanda",
-    value: "rwanda"
-   },
-   {
+    value: "rwanda",
+  },
+  {
     label: "Kenya",
-    value: "kenya"
-   },
-   {
+    value: "kenya",
+  },
+  {
     label: "South Africa",
-    value: "south_africa"
-   },
-   {
+    value: "south_africa",
+  },
+  {
     label: "Senegal",
-    value: "senegal"
-   },
-   
-]
-
-
+    value: "senegal",
+  },
+];
 
 export const eventCategories = [
   { label: "All Events", value: "all" },
@@ -300,11 +358,11 @@ export const eventCategories = [
   { label: "Career & Business", value: "career-business" },
   { label: "Spirituality & Religion", value: "spirituality-religion" },
   { label: "Food & Drink", value: "food-drink" },
-] as const
+] as const;
 export type EventCategory = (typeof eventCategories)[number]["value"];
 
-
-export type FilterType = "category" | "price" | "date";
+export type FilterType = "category" | "price" | "date" | "year";
+export type dashboardFilterType = "year";
 
 type FilterOption = {
   label: string;
@@ -349,6 +407,196 @@ export const filterOptions: Record<FilterType, FilterConfig> = {
       { label: "This Month", value: "this-month" },
     ],
   },
+  year: {
+    title: "Year",
+    valuesArray: [
+      { label: "All Years", value: "all" },
+      { label: "2020", value: "2020" },
+      { label: "2021", value: "2021" },
+      { label: "2022", value: "2022" },
+      { label: "2023", value: "2023" },
+      { label: "2024", value: "2024" },
+      { label: "2025", value: "2025" },
+      { label: "2026", value: "2026" },
+    ],
+  },
 };
 
+export const Years = [
+  { label: "2020", value: "2020" },
+  { label: "2021", value: "2021" },
+  { label: "2022", value: "2022" },
+  { label: "2023", value: "2023" },
+  { label: "2024", value: "2024" },
+  { label: "2025", value: "2025" },
+  { label: "2026", value: "2026" },
+];
 
+export const accountTypes = [
+  {
+    id: "individual",
+    type: "individual",
+    accountType: "Individual",
+    description: "Create and manage your personal events and tickets",
+    icon: PiUserCircleThin,
+  },
+  {
+    id: "business",
+    type: "business",
+    accountType: "Business",
+    description: "Create and manage events for your business or organization",
+    icon: PiBriefcaseThin,
+  },
+];
+
+export const sidebarNav: SidebarNavItem[] = [
+  {
+    id: "events",
+    icon: LuCalendarDays,
+    title: "Events",
+    url: "/dashboard/events",
+    badge: "",
+    action: {
+      title: "Create Event",
+      url: "/dashboard/events/create",
+    },
+    children: [
+      {
+        id: "all-events",
+        title: "All Events",
+        url: "/dashboard/events/all",
+      },
+      {
+        id: "published",
+        title: "Published",
+        url: "/dashboard/events/published",
+      },
+      {
+        id: "event-drafts",
+        title: "Drafts",
+        url: "/dashboard/events/drafts",
+      },
+      {
+        id: "ended-events",
+        title: "Ended ",
+        url: "/dashboard/events/ended",
+      },
+    ],
+    filter: true,
+  },
+  {
+    id: "discounts",
+    icon: LuTicketPercent,
+    title: "Discounts",
+    url: "/dashboard/discounts",
+    badge: "",
+  },
+  {
+    id: "marketing",
+    icon: LuMegaphone,
+    title: "Marketing",
+    url: "/dashboard/marketing",
+    badge: "",
+  },
+  {
+    id: "add-ons",
+    icon: LuPackage,
+    title: "Add-ons",
+    url: "/dashboard/add-ons",
+    badge: "",
+    children: [
+      {
+        id: "add-ons",
+        title: "Add-ons",
+        url: "/dashboard/add-ons",
+      },
+      {
+        id: "orders",
+        title: "Orders",
+        url: "/dashboard/add-ons/orders",
+      },
+    ],
+  },
+  {
+    id: "box-office",
+    icon: LuMonitor,
+    title: "Box office",
+    url: "/dashboard/box-office",
+    badge: "",
+    action: {
+      title: "Create box office",
+      url: "/dashboard/box-office/create",
+    },
+    children: [
+      {
+        id: "all-box-office",
+        title: "All box office",
+        url: "/dashboard/box-office/all",
+      },
+      {
+        id: "published-box-office",
+        title: "Published",
+        url: "/dashboard/box-office/published",
+      },
+      {
+        id: "Drafts-box-office",
+        title: "Drafts",
+        url: "/dashboard/box-office/drafts",
+      },
+    ],
+  },
+  {
+    id: "account",
+    icon: LuUserRound,
+    title: "Account",
+    url: "/dashboard/account",
+    badge: "",
+    children: [
+      {
+        id: "account-profile",
+        title: "Profile",
+        url: "/dashboard/account/profile",
+        badge: BiChevronDown,
+        role: "button",
+        btnIcon: BiChevronDown ,
+        children: [
+          {
+            id: "organiser-profile",
+            title: "Organiser profile",
+            url: "/dashboard/account/organiser-profile",
+          },
+          {
+            id: "personal-profile",
+            title: "Personal details",
+            url: "/dashboard/account/profile",
+          },
+          {
+            id: "set-password",
+            title: "Set password",
+            url: "/dashboard/account/set-password",
+          },
+          {
+            id: "interests",
+            title: "Your interests",
+            url: "/dashboard/account/interests",
+          },
+        ],
+      },
+      {
+        id: "account-payoutse",
+        title: "Payouts",
+        url: "/dashboard/account/payout",
+      },
+      {
+        id: "account-settings",
+        title: "Settings",
+        url: "/dashboard/account/settings",
+      },
+      {
+        id: "staff-management",
+        title: "Staff management",
+        url: "/dashboard/account/staff-management",
+      },
+    ],
+  },
+];
