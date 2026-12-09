@@ -1,6 +1,5 @@
 "use client";
-import DashboardHeader from "@/components/layout/DashboardHeader";
-import { Suspense } from "react";
+import DashboardHeader from "@/components/layout/DashboardHeader"; 
 
 const AddOnsLayout = ({ children }: LayoutProps<"/">) => {
   return (
