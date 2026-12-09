@@ -96,13 +96,15 @@ export interface SidebarNavItem {
   url: string;
   icon?: IconType;
   description?: string;
-  badge?: string | number;
+  badge?: IconType | string;
+  btnIcon?: IconType;
   children?: SidebarNavItem[];
   filter?: boolean;
   action?: {
     title: string;
     url: string;
   };
+  role?: string
 }
 
 //   for event creation 

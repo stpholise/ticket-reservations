@@ -18,8 +18,9 @@
   --animate-slide-in: slide-in 400ms ease-in-out forwards;
   --animate-slide-out: slide-out 300ms ease-in forwards;
   --animate-slide-up: slide-up 500ms ease-in-out forwards;
+  --animate-slide-down: slide-down 400ms ease-in-out forwards;
   --animate-slide-cycle: slide-cycle 5s ease-in-out infinite;
-  --animate-circle: circle 2s linear infinite;  
+  --animate-circle: circle 2s linear infinite;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -40,6 +41,8 @@ body {
   outline: none;
   border: none;
   box-shadow: none;
+  width: 100%;
+  height: 100%;
 }
 
 @keyframes slide-in {
@@ -51,6 +54,27 @@ body {
     transform: translateX(0);
     opacity: 1;
   }
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes appear {
+
+  from{
+    opacity: 0
+  }
+  to {
+    opacity: 1
+  }
+  
 }
 
 @keyframes slide-up {
@@ -74,15 +98,14 @@ body {
     opacity: 0;
   }
 }
- @keyframes circle {
+@keyframes circle {
   0% {
     transform: rotate(0deg);
   }
   100% {
     transform: rotate(360deg);
   }
-  
- }
+}
 
 @keyframes slide-cycle {
   0% {

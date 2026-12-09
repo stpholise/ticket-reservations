@@ -8,7 +8,7 @@ const Page = () => {
   const router = useRouter();
   // const fetchEvents = async () => {};
   return (
-    <div>
+    <div className="">
       <NoValueFound
         Icon={FaCalendarPlus}
         btnFn={() => {

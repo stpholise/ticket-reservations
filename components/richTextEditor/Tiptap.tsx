@@ -54,7 +54,7 @@ const Tiptap = ({ value, onChange }: TiptapProps) => {
 
       <EditorContent
         editor={editor}
-        className="rich-text-editor md:min-h-60 p-4  *:outline-0"
+        className="rich-text-editor md:min-h-60 p-4  h-40  *:outline-0"
       />
     </div>
   );

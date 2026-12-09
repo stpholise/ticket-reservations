@@ -9,7 +9,10 @@ const EventsLayoutContent = ({ children }: LayoutProps<"/">) => {
   return (
     <div className="flex flex-col gap-12">
       {!isCreatePage && <DashboardHeader />}
+      <div className="">
+
       {children}
+      </div>
     </div>
   );
 };

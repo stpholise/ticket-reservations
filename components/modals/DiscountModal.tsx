@@ -74,7 +74,7 @@ const DiscountModal = ({
         onClick={(e) => e.stopPropagation()}
         className={clsx(
           "  flex flex-col  w-full duration-300 max-w-lg rounded-2xl bg-white  shadow-xl z-60 max-h-[90%]",
-          isModalOpen ? " animate-slide-up" : "animate-slide-out",
+          isModalOpen ? " animate-slide-down" : "animate-slide-out",
         )}
       >
         <div className="mb-6 flex border-b border-gray-300 p-6 h-20 items-center justify-between text-black ">
@@ -148,29 +148,38 @@ const DiscountModal = ({
                     {isMoreSettings ? (
                       <BiChevronDown className="size-6" />
                     ) : (
-                    <BiChevronUp className="size-6" />
+                      <BiChevronUp className="size-6" />
                     )}{" "}
                     More Settings
                   </button>
 
-                 {isMoreSettings && <div className={clsx("flex flex-col gap-4 " ,  isMoreSettings ? " animate-slide-up" : "animate-slide-out",)}>
-                    <RadioList
-                      Icon={GoDotFill}
-                      name="discountUsageLimit"
-                      option={[
-                        { value: "unlimited", label: "Unlimited" },
-                        {
-                          value: "limited",
-                          label: "Limited amount of uses",
-                        },
-                        {
-                          value: "one-use",
-                          label: "One use only",
-                        },
-                      ]}
-                      value={values.values.discountUsageLimit}
-                    />
-                  </div>}
+                  {isMoreSettings && (
+                    <div
+                      className={clsx(
+                        "flex flex-col gap-4 ",
+                        isMoreSettings
+                          ? " animate-slide-up"
+                          : "animate-slide-out",
+                      )}
+                    >
+                      <RadioList
+                        Icon={GoDotFill}
+                        name="discountUsageLimit"
+                        option={[
+                          { value: "unlimited", label: "Unlimited" },
+                          {
+                            value: "limited",
+                            label: "Limited amount of uses",
+                          },
+                          {
+                            value: "one-use",
+                            label: "One use only",
+                          },
+                        ]}
+                        value={values.values.discountUsageLimit}
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="flex mt-auto p-6 gap-4 border-t border-gray-200">
                   <PryButton

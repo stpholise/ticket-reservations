@@ -22,6 +22,7 @@ import {
   LuMonitor,
   LuUserRound,
 } from "react-icons/lu";
+import { BiChevronDown } from "react-icons/bi";
 
 export const navigations: QuickLink[] = [
   { title: "Discover events", url: "/discover" },
@@ -555,11 +556,14 @@ export const sidebarNav: SidebarNavItem[] = [
         id: "account-profile",
         title: "Profile",
         url: "/dashboard/account/profile",
+        badge: BiChevronDown,
+        role: "button",
+        btnIcon: BiChevronDown ,
         children: [
           {
             id: "organiser-profile",
             title: "Organiser profile",
-            url: "/dashboard/account/profile",
+            url: "/dashboard/account/organiser-profile",
           },
           {
             id: "personal-profile",

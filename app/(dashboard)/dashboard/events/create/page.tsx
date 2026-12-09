@@ -40,7 +40,7 @@ const Page = () => {
         Back
       </button>
 
-      <div className=" ">
+      <div className="">
         <div className="flex gap-2 mb-6">
           {formSteps.map((step, index) => {
             const isActive = currentStep === index;
