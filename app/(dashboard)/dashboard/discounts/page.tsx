@@ -2,15 +2,14 @@
 
 import { LuTicketPercent } from "react-icons/lu";
 import NoValueFound from "@/components/cell/NoValueFound";
-import DashboardHeader from "@/components/layout/DashboardHeader";
+import DashboardHeader from "@/components/layouts/DashboardHeader";
 import DiscountModal from "@/components/modals/DiscountModal";
 import { useState } from "react";
 
 const Page = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-   
 
-  const handleDiscountModal = () => { 
+  const handleDiscountModal = () => {
     setIsModalOpen((i) => !i);
   };
 
@@ -25,13 +24,15 @@ const Page = () => {
         btnText="Creat discount"
       />
 
-      {isModalOpen && <div>
-        <DiscountModal 
-          isModalOpen={isModalOpen}
-          setIsModalOpen={setIsModalOpen}
-          title={"Create discount"}
-        />
-         </div>}
+      {isModalOpen && (
+        <div>
+          <DiscountModal
+            isModalOpen={isModalOpen}
+            setIsModalOpen={setIsModalOpen}
+            title={"Create discount"}
+          />
+        </div>
+      )}
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import React from "react";
 import HeaderWrapper from "@/components/cell/HeaderWrapper";
-import Footer from "@/components/layout/Footer";
+import Footer from "@/components/layouts/Footer";
 
 const PublicLayout = ({ children }: LayoutProps<"/">) => {
   return (

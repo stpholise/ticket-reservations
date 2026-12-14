@@ -1,9 +1,9 @@
 "use client";
-import DashboardHeader from "@/components/layout/DashboardHeader";
+import DashboardHeader from "@/components/layouts/DashboardHeader";
 
 const AccountLayout = ({ children }: LayoutProps<"/">) => {
   return (
-    <div  className="flex flex-col gap-10">
+    <div className="flex flex-col gap-10">
       <DashboardHeader />
       {children}
     </div>

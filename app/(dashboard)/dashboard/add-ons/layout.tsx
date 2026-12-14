@@ -1,5 +1,5 @@
 "use client";
-import DashboardHeader from "@/components/layout/DashboardHeader"; 
+import DashboardHeader from "@/components/layouts/DashboardHeader";
 
 const AddOnsLayout = ({ children }: LayoutProps<"/">) => {
   return (

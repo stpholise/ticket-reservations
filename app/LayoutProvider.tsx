@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import Footer from "@/components/layout/Footer";
+import Footer from "@/components/layouts/Footer";
 import HeaderWrapper from "@/components/cell/HeaderWrapper";
 
 const LayoutProvider = ({ children }: { children: React.ReactNode }) => {
