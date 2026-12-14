@@ -1,3 +1,4 @@
+import GooeyPlusMenu from "@/components/cell/GooeyPlusMenu";
 import Image from "next/image";
 
 export default function Home() {
@@ -63,6 +64,7 @@ export default function Home() {
             Documentation
           </a>
         </div>
+        <GooeyPlusMenu />
       </main>
     </div>
   );

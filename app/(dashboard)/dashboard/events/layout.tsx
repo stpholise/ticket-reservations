@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import DashboardHeader from "@/components/layout/DashboardHeader";
+import DashboardHeader from "@/components/layouts/DashboardHeader";
 
 const EventsLayoutContent = ({ children }: LayoutProps<"/">) => {
   const pathname = usePathname();
@@ -9,10 +9,7 @@ const EventsLayoutContent = ({ children }: LayoutProps<"/">) => {
   return (
     <div className="flex flex-col gap-12">
       {!isCreatePage && <DashboardHeader />}
-      <div className="">
-
-      {children}
-      </div>
+      <div className="">{children}</div>
     </div>
   );
 };
