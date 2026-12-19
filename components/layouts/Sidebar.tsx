@@ -51,7 +51,7 @@ const Sidebar = () => {
                 key={index}
                 onClick={() => setIsDropdownOpen(false)}
                 className={clsx(
-                  "flex items-center h-10 gap-4 text-black hover:text-primary/70 text-xl cursor-pointer",
+                  "flex items-center h-10 gap-4 text-black hover:text-primary/70 text-base font-medium cursor-pointer",
                   {
                     "border-r-4 border-r-primary text-primary": isActive,
                   },
@@ -64,7 +64,7 @@ const Sidebar = () => {
             );
           })}
           <div className=" ">
-            <button className="text-red-500  flex items-center gap-4 font-medium">
+            <button className="text-red-500  text-lg flex items-center gap-4 font-medium">
               {" "}
               <TbLogout2 className="size-5" /> Sign out
             </button>

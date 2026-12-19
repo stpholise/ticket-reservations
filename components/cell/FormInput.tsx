@@ -65,7 +65,7 @@ const FormInput = ({
   required = false,
 }: FormInputProps) => {
   return (
-    <div className="flex flex-col gap-2 ">
+    <div className="flex flex-col gap-2 text-gray-700 ">
       <label htmlFor={name} className="text-gray-600 text-sm">
         {required && <span className="text-red-500">*</span>} {label}
       </label>
@@ -76,6 +76,35 @@ const FormInput = ({
         name={name}
         placeholder={placeholder}
         className="outline-none border border-gray-300 rounded-md p-2 w-full"
+      />
+
+      <ErrorMessage
+        name={name}
+        component="p"
+        className="text-sm text-red-500"
+      />
+    </div>
+  );
+};
+
+export const FormikAreaInput = ({
+  name,
+  label,
+  placeholder, 
+  required = false,
+}: FormInputProps) => {
+  return (
+    <div className="flex flex-col gap-2 text-gray-700">
+      <label htmlFor={name} className="text-gray-600 text-sm">
+        {required && <span className="text-red-500">*</span>} {label}
+      </label>
+
+      <Field
+        as="textarea" 
+        id={name}
+        name={name}
+        placeholder={placeholder}
+        className="outline-none border border-gray-300 rounded-md p-2 w-full h-40"
       />
 
       <ErrorMessage

@@ -1,7 +1,6 @@
 'use client'
 import NoValueFound from "@/components/cell/NoValueFound";
-import { HiCube } from "react-icons/hi2";
-import { SearchInput } from "@/components/cell/FormInput";
+import { HiCube } from "react-icons/hi2"; 
 import { RiSearch2Line } from "react-icons/ri";
 
 const page = () => {

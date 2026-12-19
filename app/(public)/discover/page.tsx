@@ -12,7 +12,15 @@ import PopularEventsWrapper from "./components/PopularEventsWrapper";
 import Filters from "./components/Filters";
 
 const page = async() => {
-  
+  // const mediaQuery = window.matchMedia('(min-width: 768px)');
+  // const [isMobile, setIsMobile] = useState<boolean>(mediaQuery.matches);
+  // useEffect(() => {
+  //   const handleMediaQueryChange = (e: MediaQueryListEvent) => {
+  //     setIsMobile(e.matches);
+  //   };
+  //   mediaQuery.addEventListener('change', handleMediaQueryChange);
+  //   return () => mediaQuery.removeEventListener('change', handleMediaQueryChange);
+  // }, [mediaQuery]);
 
   return (
     <div className="pt-10 text-gray-500 ">
