@@ -111,9 +111,11 @@ export interface SidebarNavItem {
 
 
 export interface EventSocialLinks {
-  facebook: string;
-  xTwitter: string;
-  instagram: string;
+  facebook?: string;
+  xTwitter?: string;
+  instagram?: string;
+  websiteUrl?: string;
+
 }
 
 export interface LineupSocialLink {
@@ -151,4 +153,12 @@ export interface EventFormValues {
   lineup: LineupMember[];
 
   socialDetails: EventSocialLinks;
+}
+
+export interface BoxOfficeValues {
+  boxOfficeTitle: string;
+  boxOfficeDescription: string;
+  boxOfficeCustomUrl: string;
+  boxOfficeImage: File | null ;
+  boxOfficeSocialDetails: EventSocialLinks;
 }
