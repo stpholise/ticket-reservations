@@ -1,7 +1,10 @@
+"use client"
 import { Field, ErrorMessage, useField } from "formik";
 import Select, { MultiValue, StylesConfig } from "react-select";
 import { IconType } from "react-icons";
 import { RiSearch2Line } from "react-icons/ri";
+import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
+import { useState } from "react";
 
 import clsx from "clsx";
 import type { ComponentType, SVGProps } from "react";
@@ -90,7 +93,7 @@ const FormInput = ({
 export const FormikAreaInput = ({
   name,
   label,
-  placeholder, 
+  placeholder,
   required = false,
 }: FormInputProps) => {
   return (
@@ -100,7 +103,7 @@ export const FormikAreaInput = ({
       </label>
 
       <Field
-        as="textarea" 
+        as="textarea"
         id={name}
         name={name}
         placeholder={placeholder}
@@ -354,6 +357,40 @@ export const SearchInput = ({ name }: { name: string }) => {
     <div className="border border-gray-200 rounded-md">
       <RiSearch2Line />
       <Field component={<div></div>} name={name} />
+    </div>
+  );
+};
+
+
+export const FormikPasswordInput = ({
+  name,
+  label,
+  placeholder,
+  required = false,
+}: FormInputProps) => {
+  const [showPassword, setShowPassword] = useState(false);
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={name} className="text-gray-600 text-sm">
+        {required && <span className="text-red-500">*</span>} {label}
+      </label>
+
+      <div className="relative border border-gray-300 h-12 rounded-md">
+        <Field
+          type={showPassword ? "text" : "password"}
+          name={name}
+          placeholder={placeholder}
+          className="outline-none h-full  p-2 w-full"
+        />
+        <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2" onClick={() => setShowPassword(!showPassword)}>
+          {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
+        </button>
+      </div>
+      <ErrorMessage
+        name={name}
+        component="p"
+        className="text-sm text-red-500"
+      />
     </div>
   );
 };
