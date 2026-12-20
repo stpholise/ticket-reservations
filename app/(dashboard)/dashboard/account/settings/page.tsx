@@ -33,7 +33,7 @@ const Page = () => {
         Email order notifications
       </h2>
 
-      <p>Choose how often you want to receive order updates.</p>
+      <p className="mb-4">Choose how often you want to receive order updates.</p>
 
       <div className="flex flex-col gap-4 text-gray-800">
         {notificationOptions.map((option) => {

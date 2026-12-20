@@ -46,41 +46,46 @@ const page = () => {
             </button>
 
             <div className="">
-                <div className="flex gap-2 mb-6">
+                <div className="flex md:gap-2 mb-6">
                     {formSteps.map((step, index) => {
                         const isActive = currentStep === index;
                         return (
                             <div
                                 key={step.title}
                                 className={clsx(
-                                    "flex flex-row  items-center  gap-3",
-                                    formSteps.length === index + 1 ? "w-fit" : "flex-1",
+                                    "flex md:flex-row justify-between md:justify-start  md:items-center flex-col   gap-3",
+                                    formSteps.length === index + 1 ? "w-fit flex-1 md:flex-none md:w-fit" : "flex-1", 
                                 )}
                             >
-                                <div
-                                    className={clsx(
-                                        " size-3 rounded-full flex items-center justify-center",
-                                        isActive ? "bg-primary" : "bg-white border border-gray-200",
-                                    )}
-                                >
-                                    <FaCheck
+                                <div className=" flex items-center w-full md:w-fit  ">
+                                    {index + 1 >= 2 && <div className="border-t w-full border-gray-300 md:hidden " />}
+                                    <div
                                         className={clsx(
-                                            " size-1.5 text-white",
-                                            !isActive && "hidden",
+                                            " size-3 min-w-3 rounded-full flex  items-center justify-center",
+                                            isActive ? "bg-primary" : "bg-white border border-gray-200",
                                         )}
-                                    />
+                                    >
+                                        <FaCheck
+                                            className={clsx(
+                                                " size-1.5 text-white",
+                                                !isActive && "hidden",
+                                            )}
+                                        />
+                                    </div>
+                                    {(formSteps.length - 1) !== index && <div className="border-t w-full border-gray-300 md:hidden " />}
                                 </div>
                                 <h2
                                     className={clsx(
-                                        "text-base font-black whitespace-nowrap",
+                                        " text-sm md:text-base font-semibold md:font-black whitespace-nowrap",
                                         isActive ? "text-primary" : "text-gray-500",
+                                        formSteps.length - 1 === index && "text-right " 
                                     )}
                                 >
                                     {step.title}
                                 </h2>
                                 <div
                                     className={clsx(
-                                        "border-b border-gray-300",
+                                        "border-b border-gray-300 hidden md:flex ",
                                         formSteps.length === index + 1 ? "hidden w-0" : "flex-1",
                                     )}
                                 />
@@ -89,6 +94,7 @@ const page = () => {
                     })}
 
                 </div>
+                
                 <div className="flex ">
                     {formSteps.map((step, index) => (
                         <div
