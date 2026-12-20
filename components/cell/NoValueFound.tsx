@@ -32,7 +32,7 @@ const NoValueFound = ({
             Icon={FaPlus}
             text={btnText}
             type="button"
-            className="w-fit font-medium px-15 mt-4 "
+            className="w-fit font-medium md:px-15 mt-4 "
           />
         )}
       </div>

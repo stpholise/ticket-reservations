@@ -558,7 +558,7 @@ export const sidebarNav: SidebarNavItem[] = [
         url: "/dashboard/account/profile",
         badge: BiChevronDown,
         role: "button",
-        btnIcon: BiChevronDown ,
+        btnIcon: BiChevronDown,
         children: [
           {
             id: "organiser-profile",
@@ -573,7 +573,7 @@ export const sidebarNav: SidebarNavItem[] = [
           {
             id: "set-password",
             title: "Set password",
-            url: "/dashboard/account/set-password",
+            url: "/dashboard/account/password",
           },
           {
             id: "interests",

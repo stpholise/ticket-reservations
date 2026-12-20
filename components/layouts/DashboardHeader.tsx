@@ -86,7 +86,7 @@ const DashboardHeader = () => {
                         href={subpage.url}
                         onClick={() => setOpenPagesDropdown(null)}
                         className={clsx(
-                          "transition-colors flex-1 z-20 cursor-pointer duration-200 md:font-medium pr-4 text-sm  whitespace-nowrap md:text-lg ",
+                          "transition-colors flex-1 z-20 cursor-pointer duration-200 md:font-medium pr-4 text-sm  whitespace-nowrap md:text-base ",
                           isActive ? "text-primary" : "text-black",
                         )}
                       >
@@ -101,9 +101,9 @@ const DashboardHeader = () => {
                           onClick={(e) => e.stopPropagation()}
                           className={clsx(
                             "absolute top-full mt-4 z-50",
-                            "p-6 rounded-lg bg-white text-gray-600",
+                            "py-6 px-4  rounded-lg bg-white text-gray-600",
                             "border border-gray-100 shadow-sm",
-                            "flex flex-col gap-4",
+                            "flex flex-col items-start gap-4",
                           )}
                         >
                           {subpage.children.map((item, i) => {
@@ -116,7 +116,7 @@ const DashboardHeader = () => {
                                   handleNavigation(item.url);
                                 }}
                                 className={clsx(
-                                  "whitespace-nowrap hover z-20 ",
+                                  "whitespace-nowrap hover z-20 py-1",
                                   activeSubUrl ? "text-primary" : "text-black",
                                 )}
                               >
